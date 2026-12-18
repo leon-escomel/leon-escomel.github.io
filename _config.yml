@@ -15,7 +15,7 @@ name                     : &name "Dr. Léon Escomel"
 description              : &description "Chargé de Recherche (CRCN) au CNRS - Organometallic Chemistry & Small Molecule Activation"
 url                      : "https://leon-escomel.github.io" # Replace with your actual GitHub username
 baseurl:
-repository               : "leon.escomel/leon.escomel.github.io" # Replace with your actual GitHub username
+repository               : "leon-escomel/leon-escomel.github.io" # Replace with your actual GitHub username
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
