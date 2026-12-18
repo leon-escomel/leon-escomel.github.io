@@ -28,20 +28,20 @@ author:
   bio              : "Chargé de Recherche (CRCN) au CNRS | Laboratoire de Chimie de Coordination (LCC), Toulouse"
   location         : "Toulouse, France"
   employer         : "CNRS / LCC (UPR8241)"
-  uri              : # URL
+  uri              : "https://www.lcc-toulouse.fr/en/small-molecules-activation-team-n"
   email            : "leon.escomel@lcc-toulouse.fr" 
 
   # Academic websites
   academia         : # URL
   arxiv            : # URL
-  googlescholar    : # Paste your Google Scholar profile URL here
+  googlescholar    : "https://scholar.google.com/citations?user=ksbp0EIAAAAJ&hl=en"
   inspire-hep      : # URL
   impactstory      : # URL
-  orcid            : "https://orcid.org"
+  orcid            : "https://orcid.org/0000-0001-7744-1048"
   semantic         : # URL
   ssrn             : # URL
   pubmed           : # URL
-  researchgate     : "https://researchgate.net"
+  researchgate     : "https://www.researchgate.net/profile/Leon-Escomel"
   scopus           : # URL
   zotero           : # URL
 
