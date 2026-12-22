@@ -5,12 +5,41 @@ permalink: /talks/
 author_profile: true
 ---
 
+{% include base_path %}
+
+<style>
+  .talk-list { margin-top: 2.2em; }
+  .talk-item { margin-bottom: 2.2em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
+  .talk-title { font-size: 1.05em; font-weight: 700; margin-bottom: 0.25em; }
+  .talk-title a { text-decoration: none; color: inherit; }
+  .talk-title a:hover { text-decoration: underline; }
+  .talk-type { font-weight: 700; color: #228b22; font-size: 0.95em; }
+  .talk-authors { font-size: 0.95em; color: #333; margin-bottom: 0.25em; }
+  .talk-venue-line { font-size: 0.95em; margin-bottom: 0.25em; }
+  .talk-venue-loc { font-style: italic; color: #228b22; }
+  .talk-date { font-weight: 700; color: #228b22; font-size: 0.95em; }
+  .talk-award { font-size: 0.95em; font-weight: 700; color: #b8860b; margin-top: 0.25em; }
+</style>
+
+<div class="talk-list">
 {% assign sorted_talks = site.talks | sort: "date" | reverse %}
+{% assign counter = sorted_talks | size %}
+
 {% for item in sorted_talks %}
-  <div class="talk-card" style="margin-bottom: 1.8em;">
-    <strong>{{ item.title }}</strong> <span style="color: #228b22;">[{{ item.type }}]</span><br>
-    <small>{{ item.authors }} — <em>{{ item.venue }}</em>, {{ item.location }} ({{ item.date | date: "%B %Y" }})</small>
-    {% if item.award %}<br><strong style="color: #b8860b;">★ {{ item.award }}</strong>{% endif %}
-    {% if item.event_url %}<br><a href="{{ item.event_url }}" target="_blank" rel="noopener">Event website</a>{% endif %}
+  <div class="talk-item">
+    <div class="talk-title">
+      [{{ counter }}] {% if item.event_url %}<a href="{{ item.event_url }}" target="_blank" rel="noopener">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %} <span class="talk-type">[{{ item.type }}]</span>
+    </div>
+    {% if item.authors %}
+      <div class="talk-authors">{{ item.authors }}</div>
+    {% endif %}
+    <div class="talk-venue-line">
+      <span class="talk-venue-loc">{{ item.venue }}{% if item.location %}, {{ item.location }}{% endif %}</span> — <span class="talk-date">{{ item.date | date: "%B %Y" }}</span>
+    </div>
+    {% if item.award %}
+      <div class="talk-award">★ {{ item.award }}</div>
+    {% endif %}
   </div>
+  {% assign counter = counter | minus: 1 %}
 {% endfor %}
+</div>
