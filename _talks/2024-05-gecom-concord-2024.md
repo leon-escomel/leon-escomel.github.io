@@ -7,6 +7,6 @@ venue: "Gecom-Concord 2024"
 date: 2024-05-01
 location: "Ax-les-Thermes, France"
 authors: "L. Escomel, F. Martins, L. Vendier, V. Krewald, A. Simonneau"
-award: "Best Oral Communication Award (Selected from 46 presentations)"
+award: "Best Oral Communication Award"
 event_url: "https://gecom2024.sciencesconf.org/"
 ---
