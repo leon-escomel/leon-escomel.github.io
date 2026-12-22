@@ -27,6 +27,8 @@ jobs:
         working-directory: ./markdown_generator
         run: |
           jupyter nbconvert --to notebook --execute --inplace OrcidToBib.ipynb
+          ls -la
+          cp -f $(ls -t *.bib | head -n 1) pubs.bib || true
           mkdir -p ../_publications
           rm -f ../_publications/*.md
           jupyter nbconvert --to notebook --execute --inplace PubsFromBib.ipynb
@@ -37,4 +39,3 @@ jobs:
           git config --local user.name "leon-escomel"
           git add _publications/ markdown_generator/*.bib
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update publications from ORCID" && git push)
-        
