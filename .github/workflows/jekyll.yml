@@ -1,38 +1,71 @@
-# Workflow for building and deploying an Academic Pages / Jekyll site to GitHub Pages
-name: Deploy Academic Pages template site to Pages
+name: Sync ORCID and Deploy Academic Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  schedule:
+    # Runs automatically every Sunday at midnight UTC
+    - cron: '0 0 * * 0'
   push:
-    branches: ["master"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    # Triggers on pushes to either master or main
+    branches: ["master", "main"]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Build job
+  # Job 1: Fetch publications from ORCID and update _publications/
+  sync-orcid:
+    runs-on: ubuntu-latest
+    # Only run ORCID sync on schedule or manual trigger (not on every normal site edit)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install required libraries
+        run: pip install requests pybtex nbconvert ipykernel
+
+      - name: Fetch from ORCID and generate Markdown files
+        working-directory: ./markdown_generator
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace OrcidToBib.ipynb
+          cp -f $(ls -t *.bib | head -n 1) pubs.bib || true
+          mkdir -p ../_publications
+          rm -f ../_publications/*.md
+          jupyter nbconvert --to notebook --execute --inplace PubsFromBib.ipynb
+
+      - name: Commit and push updated publications
+        run: |
+          git config --local user.email "leon.escomel@lcc-toulouse.fr"
+          git config --local user.name "leon-escomel"
+          git add _publications/ markdown_generator/*.bib
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update publications from ORCID" && git push)
+
+  # Job 2: Build the Jekyll site
   build:
     runs-on: ubuntu-24.04
+    needs: sync-orcid
+    # Always build even if sync-orcid was skipped during a normal git push
+    if: always() && (needs.sync-orcid.result == 'success' || needs.sync-orcid.result == 'skipped')
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24'        
-      - name: Setup Ruby, JRuby and TruffleRuby
+          node-version: '24'
+      - name: Setup Ruby
         uses: ruby/setup-ruby@v1.328.0
         with:
           ruby-version: '3.1'
@@ -47,14 +80,13 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6.0.0
       - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
 
-  # Deployment job
+  # Job 3: Deploy to GitHub Pages
   deploy:
     environment:
       name: github-pages
