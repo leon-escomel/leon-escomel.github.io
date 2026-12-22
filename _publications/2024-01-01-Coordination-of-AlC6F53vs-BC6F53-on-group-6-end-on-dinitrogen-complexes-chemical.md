@@ -10,4 +10,5 @@ volume: "15"
 pages: "11321-11336"
 paperurl: "https://doi.org/10.1039/D4SC02713B"
 abstract: "Group 6 metal/Al(C 6 F 5 ) 3 donor–acceptor systems for N 2 activation surprisingly diverge from their B(C 6 F 5 ) 3 analogues, providing access to MNN(Al(C 6 F 5 ) 3 ) 2 adducts. Implications for the N 2 ligand are explored spectroscopically and computationally."
+toc_image: "m_d4sc02713b-ga.png"
 ---

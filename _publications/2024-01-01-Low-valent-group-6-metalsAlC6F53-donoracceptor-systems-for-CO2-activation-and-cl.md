@@ -10,4 +10,5 @@ volume: "60"
 pages: "13235-13238"
 paperurl: "https://doi.org/10.1039/d4cc02349h"
 abstract: "Donor–acceptor systems for CO 2 activation combining a formally zero-valent group 6 metal as the donor with the Lewis acid Al(C 6 F 5 ) 3 (AlCF) are reported."
+toc_image: "m_d4cc02349h-ga.png"
 ---
