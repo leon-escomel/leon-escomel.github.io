@@ -34,7 +34,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install required libraries
-        run: pip install requests pybtex nbconvert ipykernel
+        run: pip install requests pybtex nbconvert ipykernel curl_cffi beautifulsoup4
 
       - name: Fetch from ORCID and generate Markdown files
         working-directory: ./markdown_generator
@@ -49,11 +49,13 @@ jobs:
         run: |
           git config --local user.email "leon.escomel@lcc-toulouse.fr"
           git config --local user.name "leon-escomel"
-          git add _publications/ markdown_generator/*.bib
+          mkdir -p images/publications
+          git add _publications/ markdown_generator/*.bib images/publications/
           if ! git diff --staged --quiet; then
-            git commit -m "Update publications from ORCID"
+            git commit -m "Update publications and TOC images from ORCID"
             git push
           fi
+
   # Job 2: Build the Jekyll site
   build:
     runs-on: ubuntu-24.04
