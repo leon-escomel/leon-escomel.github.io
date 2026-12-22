@@ -11,26 +11,54 @@ author_profile: true
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
+<style>
+  .pub-item { margin-bottom: 2.2em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+  .pub-title { font-size: 1.05em; font-weight: 700; margin-bottom: 0.25em; }
+  .pub-title a { text-decoration: none; color: inherit; }
+  .pub-title a:hover { text-decoration: underline; }
+  .pub-authors { font-size: 0.95em; color: #333; margin-bottom: 0.25em; }
+  .pub-venue { font-size: 0.95em; margin-bottom: 0.5em; }
+  .pub-abstract-toggle { cursor: pointer; color: #2a7ae2; text-decoration: underline; font-size: 0.95em; margin-left: 6px; }
+  .pub-abstract-box { display: none; background: #f8f9fa; border-left: 3px solid #2a7ae2; padding: 10px 14px; margin: 8px 0 12px 0; font-size: 0.9em; color: #222; }
+  .pub-toc img { max-width: 520px; width: 100%; height: auto; border: 1px solid #eee; margin-top: 6px; display: block; }
+</style>
+
+{% assign total_pubs = site.publications | size %}
+{% assign counter = total_pubs %}
+
 {% if site.publication_category %}
-  {% for category in site.publication_category  %}
+  {% for category in site.publication_category %}
     {% assign title_shown = false %}
     {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
+      {% if post.category != category[0] %}{% continue %}{% endif %}
       {% unless title_shown %}
         <h2>{{ category[1].title }}</h2><hr />
         {% assign title_shown = true %}
       {% endunless %}
-      {% include archive-single.html %}
+
+      <div class="pub-item">
+        <div class="pub-title">
+          [{{ counter }}] <a href="{{ post.paperurl | default: post.url }}" target="_blank">{{ post.title }}</a>
+        </div>
+        {% if post.authors %}
+          <div class="pub-authors">{{ post.authors }}</div>
+        {% endif %}
+        <div class="pub-venue">
+          <em>{{ post.venue }}</em> <strong>{{ post.date | date: "%Y" }}</strong>{% if post.volume %}, <em>{{ post.volume }}</em>{% endif %}{% if post.pages %}, {{ post.pages }}{% endif %}
+          {% if post.abstract %}
+            , <span class="pub-abstract-toggle" onclick="var el=document.getElementById('abs-{{ counter }}'); el.style.display=(el.style.display==='block'?'none':'block');">Abstract</span>
+          {% endif %}
+        </div>
+        {% if post.abstract %}
+          <div id="abs-{{ counter }}" class="pub-abstract-box">{{ post.abstract }}</div>
+        {% endif %}
+        {% if post.toc_image %}
+          <div class="pub-toc">
+            <img src="{{ base_path }}/images/publications/{{ post.toc_image }}" alt="Graphical abstract">
+          </div>
+        {% endif %}
+      </div>
+      {% assign counter = counter | minus: 1 %}
     {% endfor %}
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
 {% endif %}
-
-
-
