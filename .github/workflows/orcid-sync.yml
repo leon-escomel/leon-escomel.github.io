@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -29,11 +29,12 @@ jobs:
           jupyter nbconvert --to notebook --execute --inplace OrcidToBib.ipynb
           mkdir -p ../_publications
           rm -f ../_publications/*.md
-          python PubsFromBib.ipynb
+          jupyter nbconvert --to notebook --execute --inplace PubsFromBib.ipynb
 
       - name: Commit and push updated publications
         run: |
-          git config --local user.email "41898282+github-actions[bot]@https://github.com"
-          git config --local user.name "github-actions[bot]"
+          git config --local user.email "leon.escomel@lcc-toulouse.fr"
+          git config --local user.name "leon-escomel"
           git add _publications/ markdown_generator/*.bib
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update publications from ORCID" && git push)
+        
