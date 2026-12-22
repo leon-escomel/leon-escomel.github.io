@@ -14,7 +14,7 @@ redirect_from:
 </style>
 ---
 
-I am a permanent CNRS researcher (*Chargé de Recherche*, CRCN) within [the Small Molecule Activation team (SMAC)](https://www.lcc-toulouse.fr/activation-de-petites-molecules-equipe-n/) at the [Laboratoire de Chimie de Coordination (LCC, UPR8241)](https://www.lcc-toulouse.fr) in Toulouse, France.
+I am a permanent CNRS researcher (*Chargé de Recherche*, CRCN) within the [Small Molecule Activation team (SMAC)](https://www.lcc-toulouse.fr/activation-de-petites-molecules-equipe-n/) at the [Laboratoire de Chimie de Coordination (LCC, UPR8241)](https://www.lcc-toulouse.fr) in Toulouse, France.
 
 Research Interests
 ======
