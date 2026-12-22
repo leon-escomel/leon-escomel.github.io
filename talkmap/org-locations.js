@@ -5,6 +5,11 @@ var addressPoints = [
     6.3505343
   ],
   [
+    "Coordination of Al(C<sub>6</sub>F<sub>5</sub>)<sub>3</sub> vs B(C<sub>6</sub>F<sub>5</sub>)<sub>3</sub> on Group 6 End-On Dinitrogen Complexes: Chemical and Structural Divergences<br />LCC Young Investigator Seminar; LCC Toulouse, France",
+    43.5573941,
+    1.4632529
+  ],
+  [
     "Coordination of Al(C<sub>6</sub>F<sub>5</sub>)<sub>3</sub> vs B(C<sub>6</sub>F<sub>5</sub>)<sub>3</sub> on Group 6 End-On Dinitrogen Complexes: Chemical and Structural Divergences<br />French-Italian Coordination Chemistry Days (JCC 2024); Strasbourg, France",
     48.584614,
     7.7507127
