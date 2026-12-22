@@ -1,7 +1,7 @@
 ---
 title: "Design and reactivity of original heterobimetallic aluminium-iridium complexes"
 collection: talks
-type: "Oral Communication (Flash communication)"
+type: "Oral Communication"
 permalink: /talks/2021-01-scf-webinar
 venue: "SCF Rhône-Alpes Webinar Day"
 date: 2021-01-27
