@@ -2,9 +2,7 @@ name: Update Publications from ORCID
 
 on:
   schedule:
-    # Runs automatically every Sunday at midnight UTC
     - cron: '0 0 * * 0'
-  # Adds a manual "Run workflow" button in the Actions tab
   workflow_dispatch:
 
 permissions:
@@ -15,27 +13,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.11'
 
       - name: Install required libraries
-        run: pip install requests pybtex
+        run: pip install requests pybtex nbconvert ipykernel
 
       - name: Fetch from ORCID and generate Markdown files
         working-directory: ./markdown_generator
         run: |
-          python orcidToBib.py
+          jupyter nbconvert --to notebook --execute --inplace OrcidToBib.ipynb
           mkdir -p ../_publications
           rm -f ../_publications/*.md
-          python pubsFromBib.py
+          python PubsFromBib.ipynb
 
       - name: Commit and push updated publications
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git add _publications/ markdown_generator/*.bib
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update publications from ORCID" && git push)
