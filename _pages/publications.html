@@ -8,19 +8,22 @@ author_profile: true
 {% include base_path %}
 
 <style>
-  .pub-item { margin-bottom: 2.2em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
+  .pub-list { margin-top: 2.2em; }
+  .pub-item { margin-bottom: 2.5em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
   .pub-title { font-size: 1.05em; font-weight: 700; margin-bottom: 0.25em; }
   .pub-title a { text-decoration: none; color: inherit; }
   .pub-title a:hover { text-decoration: underline; }
   .pub-authors { font-size: 0.95em; color: #333; margin-bottom: 0.25em; }
-  .pub-venue { font-size: 0.95em; margin-bottom: 0.5em; }
+  .pub-venue { font-size: 0.95em; margin-bottom: 0.4em; }
   .pub-journal { font-style: italic; color: #228b22; }
   .pub-year { font-weight: 700; color: #228b22; }
   .pub-abstract-toggle { cursor: pointer; color: #2a7ae2; text-decoration: underline; font-size: 0.95em; margin-left: 4px; }
-  .pub-abstract-box { display: none; background: #f8f9fa; border-left: 3px solid #228b22; padding: 10px 14px; margin: 8px 0 12px 0; font-size: 0.9em; color: #222; }
-  .pub-toc img { max-width: 520px; width: 100%; height: auto; border: 1px solid #eee; margin-top: 6px; display: block; }
+  .pub-abstract-box { display: none; background: #f8f9fa; border-left: 3px solid #228b22; padding: 10px 14px; margin: 10px 0 12px 0; font-size: 0.9em; color: #222; }
+  .pub-toc { margin-top: 1.2em; text-align: center; }
+  .pub-toc img { max-width: 520px; width: 100%; height: auto; border: 1px solid #eee; margin: 0 auto; display: block; }
 </style>
 
+<div class="pub-list">
 {% assign sorted_pubs = site.publications | sort: "date" | reverse %}
 {% assign counter = sorted_pubs | size %}
 
@@ -46,3 +49,4 @@ author_profile: true
   </div>
   {% assign counter = counter | minus: 1 %}
 {% endfor %}
+</div>
