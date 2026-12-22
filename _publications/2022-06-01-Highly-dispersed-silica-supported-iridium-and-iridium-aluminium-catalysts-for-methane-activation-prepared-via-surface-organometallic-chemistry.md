@@ -1,6 +1,7 @@
 ---
 title: "Highly dispersed silica-supported iridium and iridium--aluminium catalysts for methane activation prepared via surface organometallic chemistry"
 collection: publications
+category: manuscripts
 permalink: /publication/2022-06-01-Highly-dispersed-silica-supported-iridium-and-iridium-aluminium-catalysts-for-methane-activation-prepared-via-surface-organometallic-chemistry
 date: 2022-06-01
 venue: 'Chemical Communications'

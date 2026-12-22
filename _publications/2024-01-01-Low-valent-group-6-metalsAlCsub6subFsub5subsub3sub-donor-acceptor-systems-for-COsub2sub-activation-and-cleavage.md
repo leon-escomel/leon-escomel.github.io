@@ -1,6 +1,7 @@
 ---
 title: "Low-valent group 6 metals/Al(C<sub>6</sub>F<sub>5</sub>)<sub>3</sub> donor--acceptor systems for CO<sub>2</sub> activation and cleavage"
 collection: publications
+category: manuscripts
 permalink: /publication/2024-01-01-Low-valent-group-6-metalsAlCsub6subFsub5subsub3sub-donor-acceptor-systems-for-COsub2sub-activation-and-cleavage
 date: 2024-01-01
 venue: 'Chemical Communications'

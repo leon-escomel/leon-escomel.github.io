@@ -1,6 +1,7 @@
 ---
 title: "Alkane Elimination Preparation of Heterobimetallic MoAl Tetranuclear and Binuclear Complexes Promoting THF Ring Opening"
 collection: publications
+category: manuscripts
 permalink: /publication/2024-01-01-Alkane-Elimination-Preparation-of-Heterobimetallic-MoAl-Tetranuclear-and-Binuclear-Complexes-Promoting-THF-Ring-Opening
 date: 2024-01-01
 venue: 'Inorganics'

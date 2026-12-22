@@ -1,6 +1,7 @@
 ---
 title: "Rational Preparation of Well-Defined Multinuclear Iridium-Aluminum Polyhydride Clusters and Comparative Reactivity"
 collection: publications
+category: manuscripts
 permalink: /publication/2022-01-01-Rational-Preparation-of-Well-Defined-Multinuclear-Iridium-Aluminum-Polyhydride-Clusters-and-Comparative-Reactivity
 date: 2022-01-01
 venue: 'Inorganic Chemistry'

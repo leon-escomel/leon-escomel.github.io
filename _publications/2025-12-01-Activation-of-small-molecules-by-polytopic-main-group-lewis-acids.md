@@ -1,6 +1,7 @@
 ---
 title: "Activation of small molecules by polytopic main-group lewis acids"
 collection: publications
+category: manuscripts
 permalink: /publication/2025-12-01-Activation-of-small-molecules-by-polytopic-main-group-lewis-acids
 date: 2025-12-01
 venue: 'Coordination Chemistry Reviews'

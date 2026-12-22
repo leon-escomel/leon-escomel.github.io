@@ -1,6 +1,7 @@
 ---
 title: "Strongly Polarized Iridium $delta$-- --Aluminum $delta$+ Pairs: Unconventional Reactivity Patterns Including CO 2 Cooperative Reductive Cleavage"
 collection: publications
+category: manuscripts
 permalink: /publication/2021-03-01-Strongly-Polarized-Iridium-delta--Aluminum-delta-Pairs-Unconventional-Reactivity-Patterns-Including-CO-2-Cooperative-Reductive-Cleavage
 date: 2021-03-01
 venue: 'Journal of the American Chemical Society'

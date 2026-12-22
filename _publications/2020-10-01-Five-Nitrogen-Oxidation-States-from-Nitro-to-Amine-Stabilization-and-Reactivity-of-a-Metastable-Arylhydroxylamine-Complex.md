@@ -1,6 +1,7 @@
 ---
 title: "Five Nitrogen Oxidation States from Nitro to Amine: Stabilization and Reactivity of a Metastable Arylhydroxylamine Complex"
 collection: publications
+category: manuscripts
 permalink: /publication/2020-10-01-Five-Nitrogen-Oxidation-States-from-Nitro-to-Amine-Stabilization-and-Reactivity-of-a-Metastable-Arylhydroxylamine-Complex
 date: 2020-10-01
 venue: 'Journal of the American Chemical Society'

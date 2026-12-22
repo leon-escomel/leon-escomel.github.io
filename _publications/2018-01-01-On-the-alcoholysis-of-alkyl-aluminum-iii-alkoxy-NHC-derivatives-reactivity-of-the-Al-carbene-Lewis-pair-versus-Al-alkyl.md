@@ -1,6 +1,7 @@
 ---
 title: "On the alcoholysis of alkyl-aluminum (iii) alkoxy-NHC derivatives: reactivity of the Al-carbene Lewis pair versus Al-alkyl"
 collection: publications
+category: manuscripts
 permalink: /publication/2018-01-01-On-the-alcoholysis-of-alkyl-aluminum-iii-alkoxy-NHC-derivatives-reactivity-of-the-Al-carbene-Lewis-pair-versus-Al-alkyl
 date: 2018-01-01
 venue: 'Dalton Transactions'

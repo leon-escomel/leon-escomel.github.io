@@ -1,6 +1,7 @@
 ---
 title: "Reductive Cleavage of Dioxygen Mediated by a Lewis Superacidic Bis(borane)"
 collection: publications
+category: manuscripts
 permalink: /publication/2025-06-01-Reductive-Cleavage-of-Dioxygen-Mediated-by-a-Lewis-Superacidic-Bisborane
 date: 2025-06-01
 venue: 'JACS Au'
