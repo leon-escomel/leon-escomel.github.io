@@ -4,9 +4,9 @@ collection: publications
 category: reviews
 permalink: /publication/2025-12-01-Activation-of-small-molecules-by-polytopic-main-group-lewis-acids
 date: 2025-12-01
-venue: 'Coordination Chemistry Reviews'
-paperurl: 'https://hal.science/hal-05183843'
-citation: 'L&apos;eon Escomel, Antoine Simonneau, &quot;Activation of small molecules by polytopic main-group lewis acids.&quot; Coordination Chemistry Reviews, 2025.'
+authors: "L'eon Escomel, Antoine Simonneau"
+venue: "Coordination Chemistry Reviews"
+volume: "544"
+pages: "216948"
+paperurl: "https://hal.science/hal-05183843"
 ---
-
-[Access paper here](https://hal.science/hal-05183843){:target="_blank"}

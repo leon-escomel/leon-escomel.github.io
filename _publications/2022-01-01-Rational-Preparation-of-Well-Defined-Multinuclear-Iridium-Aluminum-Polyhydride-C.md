@@ -4,9 +4,9 @@ collection: publications
 category: manuscripts
 permalink: /publication/2022-01-01-Rational-Preparation-of-Well-Defined-Multinuclear-Iridium-Aluminum-Polyhydride-C
 date: 2022-01-01
-venue: 'Inorganic Chemistry'
-paperurl: 'https://hal.science/hal-03714651'
-citation: 'Leon Escomel, Naime Soule, Emmanuel Robin, Iker Rosal, Laurent Maron, Erwann Jeanneau, Chlo&apos;e Thieuleux, Cl&apos;ement Camp, &quot;Rational Preparation of Well-Defined Multinuclear Iridium-Aluminum Polyhydride Clusters and Comparative Reactivity.&quot; Inorganic Chemistry, 2022.'
+authors: "Leon Escomel, Naime Soule, Emmanuel Robin, Iker Rosal, Laurent Maron, Erwann Jeanneau, Chlo'e Thieuleux, Cl'ement Camp"
+venue: "Inorganic Chemistry"
+volume: "61"
+pages: "5715-5730"
+paperurl: "https://hal.science/hal-03714651"
 ---
-
-[Access paper here](https://hal.science/hal-03714651){:target="_blank"}
