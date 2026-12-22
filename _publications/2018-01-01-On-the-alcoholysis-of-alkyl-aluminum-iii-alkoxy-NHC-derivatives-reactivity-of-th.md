@@ -4,9 +4,10 @@ collection: publications
 category: manuscripts
 permalink: /publication/2018-01-01-On-the-alcoholysis-of-alkyl-aluminum-iii-alkoxy-NHC-derivatives-reactivity-of-th
 date: 2018-01-01
-authors: "Vincent Dardun, L'eon Escomel, Erwann Jeanneau, Cl'ement Camp"
+authors: "Vincent Dardun, Léon Escomel, Erwann Jeanneau, Clément Camp"
 venue: "Dalton Transactions"
 volume: "47"
-pages: "10429–10433"
-paperurl: "https://hal.science/hal-01877466"
+pages: "10429-10433"
+paperurl: "https://doi.org/10.1039/C8DT01498A"
+abstract: "Alkyl-aluminum( iii ) derivatives supported by a bifunctional alkoxy-NHC ligand display unusual reactivity at the carbene, yielding imidazolium-aluminate zwitterions."
 ---
