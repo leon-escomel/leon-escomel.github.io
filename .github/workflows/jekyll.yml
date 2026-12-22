@@ -50,8 +50,10 @@ jobs:
           git config --local user.email "leon.escomel@lcc-toulouse.fr"
           git config --local user.name "leon-escomel"
           git add _publications/ markdown_generator/*.bib
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update publications from ORCID" && git push)
-
+          if ! git diff --staged --quiet; then
+            git commit -m "Update publications from ORCID"
+            git push
+          fi
   # Job 2: Build the Jekyll site
   build:
     runs-on: ubuntu-24.04
