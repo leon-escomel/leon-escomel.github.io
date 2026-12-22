@@ -2,7 +2,7 @@
 title: "Lewis Superacid-Mediated Reduction of Dioxygen and Carbon Dioxide"
 collection: talks
 type: "Oral Communication"
-permalink: /talks/2025-05-01-gecom-concord-2025
+permalink: /talks/2025-05-gecom-concord-2025
 venue: "Gecom-Concord 2025"
 date: 2025-05-01
 location: "Métabief, France"
