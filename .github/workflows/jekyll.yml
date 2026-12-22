@@ -57,15 +57,40 @@ jobs:
           fi
 
   # Job 2: Build the Jekyll site
- build:
+  build:
     runs-on: ubuntu-24.04
     needs: sync-orcid
+    # Always build even if sync-orcid was skipped during a normal git push
     if: always() && (needs.sync-orcid.result == 'success' || needs.sync-orcid.result == 'skipped')
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.ref_name }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1.328.0
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+          cache-version: 0
+      - name: Install UglifyJS
+        run: npm install -g uglify-js
+      - name: Minify JS files
+        run: |
+          uglifyjs assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
 
   # Job 3: Deploy to GitHub Pages
   deploy:
