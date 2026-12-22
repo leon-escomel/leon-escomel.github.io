@@ -6,6 +6,7 @@ permalink: /publication/2025-06-01-Reductive-Cleavage-of-Dioxygen-Mediated-by-a-
 date: 2025-06-01
 venue: 'JACS Au'
 paperurl: 'https://hal.science/hal-05183917'
-citation: ' L{\&apos;e}on Escomel,  Laure Vendier,  David Gatineau,  Florian Molton,  Carole Duboc,  Marcello Gennari,  Antoine Simonneau, &quot;Reductive Cleavage of Dioxygen Mediated by a Lewis Superacidic Bis(borane).&quot; JACS Au, 2025.'
+citation: 'L&apos;eon Escomel, Laure Vendier, David Gatineau, Florian Molton, Carole Duboc, Marcello Gennari, Antoine Simonneau, &quot;Reductive Cleavage of Dioxygen Mediated by a Lewis Superacidic Bis(borane).&quot; JACS Au, 2025.'
 ---
+
 [Access paper here](https://hal.science/hal-05183917){:target="_blank"}
